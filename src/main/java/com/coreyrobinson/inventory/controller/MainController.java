@@ -29,6 +29,7 @@ public class MainController {
 	@FXML private Button usersButton;
 	@FXML private Button priceImportsButton;
 	@FXML private Button unitsButton;
+	@FXML private Button categoriesButton;
 
 	@FXML 
 	private void initialize() {
@@ -42,6 +43,8 @@ public class MainController {
 				priceImportsButton.setManaged(false);
 				unitsButton.setVisible(false);
 				unitsButton.setManaged(false);
+				categoriesButton.setVisible(false);
+				categoriesButton.setManaged(false);
 			}
 			loadView("/fxml/InventoryView.fxml");
 		}
@@ -124,6 +127,11 @@ public class MainController {
 	@FXML
 	private void handleNavUnits() {
 		loadView("/fxml/UnitsView.fxml");
+	}
+	
+	@FXML
+	private void handleNavCategories() {
+		loadView("/fxml/CategoriesView.fxml");
 	}
 
 }

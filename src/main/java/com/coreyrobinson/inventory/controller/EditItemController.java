@@ -52,7 +52,7 @@ public class EditItemController {
 				}
 			});
 			unitChoiceBox.getItems().setAll(units);
-			List<Category> cats = catDao.findAll();	// loads categories into drop-down
+			List<Category> cats = catDao.findAllActive();	// loads categories into drop-down
 			categoryChoiceBox.setConverter(new StringConverter<Category>() {
 				@Override
 				public String toString(Category cat) {
@@ -80,10 +80,22 @@ public class EditItemController {
 				break;
 			}
 		}
+		boolean found = false;
 		for (Category c : categoryChoiceBox.getItems()) {
 			if (c.getCategoryId() == item.getCategoryId()) {
 				categoryChoiceBox.setValue(c);
+				found = true;
 				break;
+			}
+		}
+		if (!found) {
+			try {
+				catDao.findById(item.getCategoryId()).ifPresent(cat -> {
+					categoryChoiceBox.getItems().add(cat);
+					categoryChoiceBox.setValue(cat);
+				});
+			} catch (SQLException e) {
+				showError("Failed to load category: " + e.getMessage());
 			}
 		}
 	}

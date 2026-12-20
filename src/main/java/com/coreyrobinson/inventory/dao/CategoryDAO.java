@@ -76,6 +76,24 @@ public class CategoryDAO {
 		}
 		return categories;
 	}
+	
+	/**
+	 * Creates a list of all active categories.
+	 * @return	The list of active categories.
+	 * @throws SQLException	Error from  the database.
+	 */
+	public List<Category> findAllActive() throws SQLException {
+		String sql = "SELECT categoryID, categoryName, description, is_active FROM categories WHERE is_active = TRUE";
+		List<Category> categories = new ArrayList<>();
+		try (Connection conn = DatabaseConnection.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(sql);
+				ResultSet rs = stmt.executeQuery()) {
+			while (rs.next()) {
+				categories.add(mapResultSetToCategory(rs));
+			}
+		}
+		return categories;
+	}
 
 	/**
 	 * Either saves a new category to the database, or updates a categories information in the database.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+	fx:controller="com.coreyrobinson.inventory.controller.CategoriesController"
+	spacing="20" style="-fx-background-color: #f8f9fa">
+	<padding>
+		<Insets top="40" right="20" left="20" bottom="15" />
+	</padding>
+	<Label text="Categories"
+		styleClass="screen-header" />
+	<Label text="Add New Category"
+		styleClass="section-label" />
+	<HBox spacing="10" alignment="CENTER_LEFT">
+		<TextField fx:id="categoryField" promptText="Category" />
+		<TextField fx:id="descriptionField" promptText="Description (optional)" />
+		<Button text="Add Category" onAction="#handleAddCategory" />
+	</HBox>
+	<Label fx:id="messageLabel" text="" style="-fx-font-size: 12px;" />
+	<TableView fx:id="categoriesTable" editable="true" VBox.vgrow="ALWAYS">
+		<columns>
+			<TableColumn text="Category" prefWidth="150"
+				fx:id="categoryNameColumn" />
+			<TableColumn text="Description" prefWidth="300"
+				fx:id="descriptionColumn" />
+			<TableColumn text="Active" prefWidth="80"
+				fx:id="activeColumn" />
+			<TableColumn text="Actions" prefWidth="120"
+				fx:id="actionsColumn" />
+		</columns>
+	</TableView>
+</VBox>

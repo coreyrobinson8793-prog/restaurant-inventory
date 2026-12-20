@@ -76,7 +76,7 @@ public class InventoryController {
 				}
 			});
 			unitChoiceBox.getItems().setAll(units);
-			List<Category> cats = catDao.findAll();	// loads categories into drop-down
+			List<Category> activeCats = catDao.findAllActive();	// loads categories into drop-down
 			categoryChoiceBox.setConverter(new StringConverter<Category>() {
 				@Override
 				public String toString(Category cat) {
@@ -87,13 +87,13 @@ public class InventoryController {
 					return null;
 				}
 			});
-			categoryChoiceBox.getItems().setAll(cats);
+			categoryChoiceBox.getItems().setAll(activeCats);
 			unitMap = new HashMap<>();
 			for (Unit u : units) {
 				unitMap.put(u.getUnitId(), u.getUnitName());
 			}
 			categoryMap = new HashMap<>();
-			for (Category c : cats) {
+			for (Category c : catDao.findAll()) {
 				categoryMap.put(c.getCategoryId(), c.getCategoryName());
 			}
 			// Simple direct-field columns

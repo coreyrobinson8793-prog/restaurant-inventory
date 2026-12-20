@@ -59,6 +59,9 @@
             <Button fx:id="unitsButton" text="Units" onAction="#handleNavUnits"
 					maxWidth="Infinity" alignment="CENTER_LEFT"
 					styleClass="nav-button"/>
+			<Button fx:id="categoriesButton" text="Categories" onAction="#handleNavCategories"
+					maxWidth="Infinity" alignment="CENTER_LEFT"
+					styleClass="nav-button"/>
             
             <!-- Spacer pushes logout to bottom -->
             <Region VBox.vgrow="ALWAYS"/>
